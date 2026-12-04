@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NEXUS // Open-Source Software Registry & Marketplace</title>
-    <meta name="description" content="Discover, inspect, and deploy open-source software straight from the GitHub public API. Get instant OS binaries or raw PowerShell installation scripts.">
+    <title>NEXUS // Cinematic Open Source Registry</title>
+    <meta name="description" content="An immersive open-source software marketplace powered by the GitHub public API.">
     <link rel="stylesheet" href="css/style.css">
     <!-- GSAP & ScrollTrigger -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
@@ -12,97 +12,93 @@
     <script type="module" src="js/main.js" defer></script>
 </head>
 <body>
-    <!-- Procedural Background Canvas -->
-    <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
-    <!-- Navigation Header -->
-    <header class="site-header">
-        <div class="logo-area">
-            <span class="logo-badge-icon"></span>
-            <h1 class="logo-text">NEXUS<span>REGISTRY</span></h1>
-        </div>
-        
-        <div class="header-search">
-            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <input type="text" id="repo-search" placeholder="Search any GitHub repo, keyword, or language..." autocomplete="off">
-        </div>
-
-        <div class="header-meta">
-            <div class="live-status-pill">
-                <span class="pulse-dot"></span>
-                <span id="api-status">GitHub API Live</span>
-            </div>
-        </div>
-    </header>
-
-    <!-- Rich Landing Page Hero Section -->
-    <section class="landing-hero">
-        <div class="hero-content">
-            <div class="hero-eyebrow">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-                Decentralized Open-Source Exchange
-            </div>
-            <h2 class="hero-headline">The Open-Source Marketplace<br>Powered by GitHub.</h2>
-            <p class="hero-description">
-                Browse peer-verified software repositories instantly. Inspect creator profiles, examine live code metrics, deploy pre-compiled binaries across operating systems, or pull raw PowerShell & terminal setup instructions on demand.
-            </p>
+    <!-- Cinematic Hero Section -->
+    <section class="cinematic-hero-wrapper">
+        <div class="hero-viewport-card">
             
-            <!-- Quick Filter Pills -->
-            <div class="quick-filters">
-                <span class="filter-label">Trending Stacks:</span>
-                <button class="filter-pill active" data-query="stars:>10000">All Top</button>
-                <button class="filter-pill" data-query="language:typescript stars:>5000">TypeScript</button>
-                <button class="filter-pill" data-query="language:python stars:>5000">Python</button>
-                <button class="filter-pill" data-query="language:rust stars:>2000">Rust</button>
-                <button class="filter-pill" data-query="topic:ai stars:>3000">AI & LLMs</button>
-            </div>
-        </div>
+            <!-- Background Cinematic Video -->
+            <video
+                autoPlay
+                loop
+                muted
+                playsInline
+                class="hero-video-bg"
+                src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260405_170732_8a9ccda6-5cff-4628-b164-059c500a2b41.mp4">
+            </video>
 
-        <div class="hero-metrics-card">
-            <div class="metric-item">
-                <span class="metric-val" id="stat-repos">100+</span>
-                <span class="metric-key">Public Repos Indexed</span>
+            <!-- Gradient & Noise Overlays -->
+            <div class="hero-overlay-gradient"></div>
+
+            <!-- Floating Rounded Top Navbar -->
+            <nav class="floating-nav">
+                <div class="nav-pill-container">
+                    <a href="#registry" class="nav-link">Registry</a>
+                    <a href="#trending" class="nav-link">Trending</a>
+                    <a href="#cli" class="nav-link">CLI Tools</a>
+                    <a href="#api" class="nav-link">GitHub API</a>
+                </div>
+            </nav>
+
+            <!-- Hero Content Grid -->
+            <div class="hero-bottom-content">
+                <div class="hero-grid-layout">
+                    
+                    <!-- Massive Pull-up Title -->
+                    <div class="hero-title-col">
+                        <h1 class="hero-huge-title">
+                            <span class="pull-word">Nexus</span><span class="asterisk">*</span>
+                        </h1>
+                    </div>
+
+                    <!-- Hero Subtitle & Action -->
+                    <div class="hero-desc-col">
+                        <p class="hero-lead-text">
+                            Nexus is an elite open-source exchange and software laboratory bound by a hunger to unlock potential through public GitHub repositories, instant OS binaries, and live PowerShell code telemetry.
+                        </p>
+                        <a href="#registry" class="hero-action-btn group">
+                            <span>Explore registry</span>
+                            <span class="btn-icon-circle">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                            </span>
+                        </a>
+                    </div>
+
+                </div>
             </div>
-            <div class="metric-item">
-                <span class="metric-val">REST v3</span>
-                <span class="metric-key">GitHub API Gateway</span>
-            </div>
-            <div class="metric-item">
-                <span class="metric-val">100%</span>
-                <span class="metric-key">Open Source & Free</span>
-            </div>
+
         </div>
     </section>
 
-    <!-- Main Marketplace Stage -->
-    <main class="marketplace-stage">
-        <div class="stage-header">
-            <h3>Active Repositories Registry</h3>
-            <span class="stage-count" id="repo-counter">Showing live query results</span>
+    <!-- Marketplace Stage -->
+    <section id="registry" class="marketplace-stage">
+        <div class="stage-control-bar">
+            <div class="stage-title-group">
+                <h2>Public Repositories</h2>
+                <span id="repo-counter" class="repo-counter-badge">Connected to GitHub API</span>
+            </div>
+            <div class="search-wrapper">
+                <svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="repo-search" placeholder="Filter by repository name or language..." autocomplete="off">
+            </div>
         </div>
 
         <div class="marketplace-grid" id="repo-grid">
             <div class="loading-state">
                 <div class="spinner"></div>
-                <p>Connecting to GitHub public registry...</p>
+                <p>Querying GitHub Public API...</p>
             </div>
         </div>
-    </main>
+    </section>
 
-    <!-- Footer -->
-    <footer class="site-footer">
-        <p>Built with native ES modules, GSAP, and the public GitHub REST API. Zero trackers, pure open source.</p>
-    </footer>
-
-    <!-- Interactive Drawer Modal (OS Selector / Creator Profile / PowerShell Inspector) -->
+    <!-- Interactive Modal -->
     <div id="nexus-modal" class="nexus-modal" aria-hidden="true">
         <div class="modal-backdrop"></div>
         <div class="modal-card">
             <button class="modal-close" aria-label="Close modal">&times;</button>
-            <div id="modal-content-body">
-                <!-- Injected dynamically -->
-            </div>
+            <div id="modal-content-body"></div>
         </div>
     </div>
+
 </body>
 </html>
