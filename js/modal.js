@@ -22,7 +22,7 @@ export function initModal() {
             modalBody.innerHTML = `
                 <div class="modal-loading">
                     <div class="spinner"></div>
-                    <p>Fetching release artifacts & assets for ${repo.full_name}...</p>
+                    <p>Querying GitHub releases for ${repo.full_name}...</p>
                 </div>
             `;
             modal.classList.add('active');
@@ -43,7 +43,7 @@ export function initModal() {
 
             modalBody.innerHTML = `
                 <div class="modal-header-section">
-                    <span class="modal-tag">Deployment Hub</span>
+                    <span class="modal-tag">Deployment Gateway</span>
                     <h3>${repo.full_name}</h3>
                     <p>${repo.description || 'No description provided.'}</p>
                 </div>
@@ -56,11 +56,10 @@ export function initModal() {
                 </div>
 
                 <div class="os-content-panels">
-                    <!-- Windows Panel -->
                     <div class="os-panel active" id="panel-windows">
                         <div class="panel-info">
                             <h4>Windows PowerShell Deployment</h4>
-                            <p>${downloadAsset ? 'Official compiled binary asset detected.' : 'No release binary published yet. Use PowerShell winget or source clone.'}</p>
+                            <p>${downloadAsset ? 'Official compiled binary asset detected.' : 'No release binary published yet. Use winget or source clone.'}</p>
                         </div>
                         <div class="code-box">
                             <code>${downloadAsset ? `Invoke-WebRequest -Uri "${downloadAsset}" -OutFile "${repo.name}.zip"` : wingetCommand}</code>
@@ -69,7 +68,6 @@ export function initModal() {
                         ${downloadAsset ? `<a href="${downloadAsset}" target="_blank" class="primary-action-btn">Direct Binary Download (.zip)</a>` : ''}
                     </div>
 
-                    <!-- macOS Panel -->
                     <div class="os-panel" id="panel-macos">
                         <div class="panel-info">
                             <h4>macOS Homebrew Deployment</h4>
@@ -80,10 +78,9 @@ export function initModal() {
                         </div>
                     </div>
 
-                    <!-- Linux Panel -->
                     <div class="os-panel" id="panel-linux">
                         <div class="panel-info">
-                            <h4>Linux APT / Terminal Deployment</h4>
+                            <h4>Linux APT Deployment</h4>
                         </div>
                         <div class="code-box">
                             <code>${aptCommand}</code>
@@ -91,21 +88,19 @@ export function initModal() {
                         </div>
                     </div>
 
-                    <!-- Source Code Panel -->
                     <div class="os-panel" id="panel-source">
                         <div class="panel-info">
-                            <h4>Raw Repository & PowerShell Git Clone</h4>
+                            <h4>Raw Repository Git Clone</h4>
                         </div>
                         <div class="code-box">
                             <code>${cloneCommand}</code>
-                            <button class="copy-btn" data-clipboard="${cloneCommand}">Copy Git Clone</button>
+                            <button class="copy-btn" data-clipboard="${cloneCommand}">Copy Clone URL</button>
                         </div>
-                        <a href="${repo.html_url}" target="_blank" class="secondary-action-btn">Inspect Repository on GitHub &rarr;</a>
+                        <a href="${repo.html_url}" target="_blank" class="secondary-action-btn">Inspect Code on GitHub &rarr;</a>
                     </div>
                 </div>
             `;
 
-            // Tab switching logic inside modal
             const tabs = modalBody.querySelectorAll('.os-tab');
             const panels = modalBody.querySelectorAll('.os-panel');
             tabs.forEach(tab => {
@@ -117,13 +112,12 @@ export function initModal() {
                 });
             });
 
-            // Copy to clipboard buttons
             modalBody.querySelectorAll('.copy-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     navigator.clipboard.writeText(btn.dataset.clipboard);
-                    const originalText = btn.textContent;
+                    const orig = btn.textContent;
                     btn.textContent = 'Copied!';
-                    setTimeout(() => { btn.textContent = originalText; }, 2000);
+                    setTimeout(() => { btn.textContent = orig; }, 2000);
                 });
             });
         },
@@ -132,16 +126,15 @@ export function initModal() {
             modalBody.innerHTML = `
                 <div class="modal-loading">
                     <div class="spinner"></div>
-                    <p>Fetching creator profile from GitHub API...</p>
+                    <p>Fetching creator profile for ${ownerLogin}...</p>
                 </div>
             `;
             modal.classList.add('active');
             document.body.style.overflow = 'hidden';
 
             const profile = await fetchUserProfile(ownerLogin);
-
             if (!profile) {
-                modalBody.innerHTML = `<p class="error-msg">Could not load creator profile.</p>`;
+                modalBody.innerHTML = `<p style="color:var(--text-muted)">Could not load creator profile.</p>`;
                 return;
             }
 
@@ -151,22 +144,21 @@ export function initModal() {
                     <div class="profile-meta">
                         <span class="modal-tag">Repository Creator</span>
                         <h3>${profile.name || profile.login}</h3>
-                        <p class="profile-bio">${profile.bio || 'Open source contributor and software engineer.'}</p>
+                        <p class="profile-bio">${profile.bio || 'Open source contributor.'}</p>
                         <div class="profile-stats">
-                            <div><strong>${profile.public_repos}</strong> Public Repos</div>
+                            <div><strong>${profile.public_repos}</strong> Repos</div>
                             <div><strong>${profile.followers}</strong> Followers</div>
-                            <div><strong>${profile.following}</strong> Following</div>
                         </div>
                         <a href="${profile.html_url}" target="_blank" class="primary-action-btn">View Full GitHub Profile &rarr;</a>
                     </div>
                 </div>
 
                 <div class="powershell-inspector-section">
-                    <h4>Creator Activity PowerShell Diagnostic</h4>
-                    <p>Simulated telemetry query for user <code>${profile.login}</code>:</p>
+                    <h4>PowerShell Code Diagnostic</h4>
+                    <p>Inspecting telemetry telemetry stream for <code>${profile.login}</code>:</p>
                     <div class="code-box">
-                        <code>Get-GitHubUser -Username "${profile.login}" | Select-Object Name, PublicRepos, Followers, HtmlUrl</code>
-                        <button class="copy-btn" data-clipboard="Get-GitHubUser -Username '${profile.login}' | Select-Object Name, PublicRepos, Followers, HtmlUrl">Copy Diagnostic</button>
+                        <code>Get-GitHubUser -Username "${profile.login}" | Select-Object Name, PublicRepos, Followers</code>
+                        <button class="copy-btn" data-clipboard="Get-GitHubUser -Username '${profile.login}' | Select-Object Name, PublicRepos, Followers">Copy Script</button>
                     </div>
                 </div>
             `;
@@ -174,9 +166,9 @@ export function initModal() {
             modalBody.querySelectorAll('.copy-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     navigator.clipboard.writeText(btn.dataset.clipboard);
-                    const originalText = btn.textContent;
+                    const orig = btn.textContent;
                     btn.textContent = 'Copied!';
-                    setTimeout(() => { btn.textContent = originalText; }, 2000);
+                    setTimeout(() => { btn.textContent = orig; }, 2000);
                 });
             });
         }
