@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NEXUS // Open Source Laboratory</title>
-    <meta name="description" content="A high-performance interactive marketplace for open-source software powered by the GitHub public API.">
+    <title>NEXUS // Open-Source Software Registry & Marketplace</title>
+    <meta name="description" content="Discover, inspect, and deploy open-source software straight from the GitHub public API. Get instant OS binaries or raw PowerShell installation scripts.">
     <link rel="stylesheet" href="css/style.css">
-    <!-- GSAP & ScrollTrigger from cdn.jsdelivr.net -->
+    <!-- GSAP & ScrollTrigger -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
     <script type="module" src="js/main.js" defer></script>
@@ -15,39 +15,84 @@
     <!-- Procedural Background Canvas -->
     <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
-    <!-- Top Navigation Header -->
+    <!-- Navigation Header -->
     <header class="site-header">
         <div class="logo-area">
-            <span class="logo-icon"></span>
-            <h1 class="logo-text">NEXUS<span>//LAB</span></h1>
+            <span class="logo-badge-icon"></span>
+            <h1 class="logo-text">NEXUS<span>REGISTRY</span></h1>
         </div>
-        <div class="search-container">
+        
+        <div class="header-search">
             <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <input type="text" id="repo-search" placeholder="Search repositories or language (e.g., react, python)..." autocomplete="off">
+            <input type="text" id="repo-search" placeholder="Search any GitHub repo, keyword, or language..." autocomplete="off">
         </div>
-        <div class="stats-counter">
-            <span class="live-dot"></span>
-            <span id="api-status">API Connected</span>
+
+        <div class="header-meta">
+            <div class="live-status-pill">
+                <span class="pulse-dot"></span>
+                <span id="api-status">GitHub API Live</span>
+            </div>
         </div>
     </header>
 
-    <!-- Main Content Stage -->
-    <main class="main-stage">
-        <section class="hero-intro">
-            <div class="hero-badge">Open Source Marketplace</div>
-            <h2 class="hero-title">Explore, Deploy, & Inspect.</h2>
-            <p class="hero-subtitle">Real-time public repositories fetched straight from GitHub. Instant OS binaries or raw setup scripts at your command.</p>
-        </section>
+    <!-- Rich Landing Page Hero Section -->
+    <section class="landing-hero">
+        <div class="hero-content">
+            <div class="hero-eyebrow">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                Decentralized Open-Source Exchange
+            </div>
+            <h2 class="hero-headline">The Open-Source Marketplace<br>Powered by GitHub.</h2>
+            <p class="hero-description">
+                Browse peer-verified software repositories instantly. Inspect creator profiles, examine live code metrics, deploy pre-compiled binaries across operating systems, or pull raw PowerShell & terminal setup instructions on demand.
+            </p>
+            
+            <!-- Quick Filter Pills -->
+            <div class="quick-filters">
+                <span class="filter-label">Trending Stacks:</span>
+                <button class="filter-pill active" data-query="stars:>10000">All Top</button>
+                <button class="filter-pill" data-query="language:typescript stars:>5000">TypeScript</button>
+                <button class="filter-pill" data-query="language:python stars:>5000">Python</button>
+                <button class="filter-pill" data-query="language:rust stars:>2000">Rust</button>
+                <button class="filter-pill" data-query="topic:ai stars:>3000">AI & LLMs</button>
+            </div>
+        </div>
 
-        <!-- Dynamic Repository Grid Container -->
-        <section class="marketplace-grid" id="repo-grid">
-            <!-- Dynamic Cards Loaded via JS -->
+        <div class="hero-metrics-card">
+            <div class="metric-item">
+                <span class="metric-val" id="stat-repos">100+</span>
+                <span class="metric-key">Public Repos Indexed</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-val">REST v3</span>
+                <span class="metric-key">GitHub API Gateway</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-val">100%</span>
+                <span class="metric-key">Open Source & Free</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Marketplace Stage -->
+    <main class="marketplace-stage">
+        <div class="stage-header">
+            <h3>Active Repositories Registry</h3>
+            <span class="stage-count" id="repo-counter">Showing live query results</span>
+        </div>
+
+        <div class="marketplace-grid" id="repo-grid">
             <div class="loading-state">
                 <div class="spinner"></div>
-                <p>Querying GitHub Public Registry...</p>
+                <p>Connecting to GitHub public registry...</p>
             </div>
-        </section>
+        </div>
     </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p>Built with native ES modules, GSAP, and the public GitHub REST API. Zero trackers, pure open source.</p>
+    </footer>
 
     <!-- Interactive Drawer Modal (OS Selector / Creator Profile / PowerShell Inspector) -->
     <div id="nexus-modal" class="nexus-modal" aria-hidden="true">
